@@ -1,0 +1,41 @@
+# Excluded project documentation requested by user
+Agent_HPMF_MDA.md
+Architecture.md
+GraphVariant1_VirtualNodeGraph.md
+README_HANDOFF.md
+docs/
+
+# Local/generated data and experiment outputs
+base_context/
+data/
+outputs/
+paper_source/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Large model/checkpoint artifacts
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.npz
+*.npy

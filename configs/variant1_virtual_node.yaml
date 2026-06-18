@@ -1,0 +1,42 @@
+graph_variant: virtual_node
+mi_clusters: null
+disease_clusters: null
+topk: 20
+use_cluster_edges: true
+cluster_edge_min_weight: 0.01
+hidden_dim: 128
+embed_dim: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.0001
+epochs: 80
+patience: 12
+folds: 5
+neg_ratio: 1
+seed: 7
+device: cpu
+
+# Phase A: relation-aware virtual graph encoder
+graph_encoder: relational
+num_edge_types: 6
+relation_dropout: 0.1
+
+# Phase B: NCF + bilinear ranking decoder
+decoder_type: ncf_bilinear
+
+# Phase 1: validation-based threshold calibration
+tune_threshold: true
+threshold_metric: balanced_f1
+segment_thresholds: true
+
+# Phase 2: negative/loss calibration
+negative_weight_scale: 1.35
+negative_confidence_power: 0.7
+positive_weight_scale: 1.0
+max_sample_weight: 3.0
+loss_type: bce
+focal_gamma: 2.0
+
+# Phase 3: encourage graph evidence on cold/low-degree pairs
+gate_regularization_weight: 0.03
+gate_cold_margin: 0.45

@@ -1,0 +1,56 @@
+# Variant 1 Hybrid h9 — Improved Disease Clustering
+# Mục tiêu: cải thiện low_disease_F1 từ 0.416 → 0.45+
+#
+# Thay đổi so với h4:
+#   1. disease_clusters: 32 → 64 (finer granularity)
+#   2. mi_clusters: null → 48 (tăng nhẹ để match)
+#   3. cluster_edge_min_weight: 0.01 → 0.005 (nhiều cross-cluster edges hơn)
+#   4. soft_cluster_top_k: 2 (mỗi node nối top-2 clusters gần nhất)
+#   5. low_disease_positive_boost: 1.45 → 1.70 (aggressive upweight)
+#   6. low_pair_positive_boost: 1.20 → 1.35
+#   7. gate_cold_margin: 0.45 → 0.50 (push gate to rely more on graph for low-degree)
+#   8. gate_regularization_weight: 0.015 → 0.020
+
+graph_variant: virtual_node
+mi_clusters: 48
+disease_clusters: 64
+soft_cluster_top_k: 2        # NEW: soft membership — each node joins top-2 clusters
+topk: 20
+use_cluster_edges: true
+cluster_edge_min_weight: 0.005   # lower threshold → more cross-cluster edges
+hidden_dim: 128
+embed_dim: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.0001
+epochs: 100               # more epochs to let improved graph settle
+patience: 14
+folds: 5
+neg_ratio: 1
+seed: 7
+device: cpu
+
+graph_encoder: hybrid
+hybrid_graph_blend: 0.35
+num_edge_types: 6
+relation_dropout: 0.1
+decoder_type: ncf_bilinear
+
+tune_threshold: true
+threshold_metric: f1
+segment_thresholds: true
+
+negative_weight_scale: 1.10
+negative_confidence_power: 0.7
+positive_weight_scale: 1.15
+max_sample_weight: 4.0
+loss_type: bce
+focal_gamma: 2.0
+
+gate_regularization_weight: 0.020    # stronger gate push
+gate_cold_margin: 0.50               # push alpha_graph higher for cold nodes
+gate_ceiling_weight: 0.003
+gate_cold_ceiling: 0.85
+gate_global_ceiling: 0.90
+low_disease_positive_boost: 1.70    # up from 1.45 → more aggressive disease upweight
+low_pair_positive_boost: 1.35       # up from 1.20

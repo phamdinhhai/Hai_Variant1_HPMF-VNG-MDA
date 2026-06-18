@@ -1,0 +1,46 @@
+graph_variant: virtual_node
+mi_clusters: null
+disease_clusters: null
+topk: 20
+use_cluster_edges: true
+cluster_edge_min_weight: 0.01
+hidden_dim: 128
+embed_dim: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.0001
+epochs: 80
+patience: 12
+folds: 5
+neg_ratio: 1
+seed: 7
+device: cpu
+
+graph_encoder: hybrid
+hybrid_graph_blend: 0.40
+num_edge_types: 6
+relation_dropout: 0.1
+decoder_type: ncf_bilinear
+
+tune_threshold: true
+threshold_metric: f1
+segment_thresholds: true
+
+negative_weight_scale: 1.12
+negative_confidence_power: 0.75
+positive_weight_scale: 1.12
+max_sample_weight: 4.0
+loss_type: bce
+focal_gamma: 2.0
+
+gate_regularization_weight: 0.015
+gate_cold_margin: 0.45
+gate_ceiling_weight: 0.003
+gate_cold_ceiling: 0.85
+gate_global_ceiling: 0.90
+low_disease_positive_boost: 1.35
+low_pair_positive_boost: 1.15
+
+ranking_loss_weight: 0.008
+ranking_margin: 0.12
+ranking_pairs_per_epoch: 2048
